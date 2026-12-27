@@ -535,9 +535,9 @@
 
       <div class="links">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
         <a href="#github">GitHub</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
@@ -548,7 +548,26 @@
         <a class="button primary magnet"
           href="./assets/docs/resume.pdf"
           target="_blank">Resume</a>
-        <button id="themeToggle" class="magnet" aria-label="Toggle theme">🌓</button>
+        <div class="glass-control-wrap">
+          <button id="glassToggle" class="icon-btn magnet" type="button" aria-label="Adjust Liquid Glass appearance" aria-expanded="false" aria-controls="glassPopover" title="Liquid Glass">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.8c-3.5 4.8-6.4 8.2-6.4 11.8a6.4 6.4 0 0 0 12.8 0c0-3.6-2.9-7-6.4-11.8Z"/>
+              <path d="M9.6 15.2a2.8 2.8 0 0 0 2.4 2.4" opacity="0.65"/>
+            </svg>
+          </button>
+          <div id="glassPopover" class="glass-popover" role="dialog" aria-label="Liquid Glass intensity" hidden>
+            <div class="glass-popover-head">
+              <span>Liquid Glass</span>
+              <span id="glassValue">Default</span>
+            </div>
+            <input id="glassSlider" class="glass-slider" type="range" min="0" max="100" value="50" aria-label="Liquid Glass tint level" />
+            <div class="glass-popover-scale">
+              <span>Clear</span>
+              <span>Tinted</span>
+            </div>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-btn magnet" type="button" aria-label="Toggle theme" title="Appearance">🌓</button>
       </div>
     </nav>
     <!-- Mobile drawer -->
@@ -570,11 +589,15 @@
       </nav>
 
       <div class="mobile-cta">
-        <nav>
+        <div class="mobile-glass-row">
+          <span class="mobile-glass-label">Liquid Glass</span>
+          <input id="glassSliderMobile" class="glass-slider" type="range" min="0" max="100" value="50" aria-label="Liquid Glass tint level" />
+        </div>
+        <div class="mobile-cta-buttons">
           <a href="https://github.com/zhzhhyzh" target="_blank" class="button ghost">GitHub</a>
           <a href="./assets/docs/resume.pdf" target="_blank"
             class="button primary">Resume</a>
-        </nav>
+        </div>
       </div>
     </aside>
 
@@ -612,7 +635,7 @@
         </div>
         
       </div>
-    
+    </div>
   </header>
 
   <!-- About -->
@@ -633,61 +656,85 @@
     </ul>
   </section>
 
-   <!-- Experience -->
+  <!-- Experience -->
   <section id="experience" class="glass-card container reveal">
     <h2>💼 Experience</h2>
-    <div class="timeline">
-       <div class="job">
-      <h3>Associate Specialist, Java Developer | TNG Digital</h3>
-      <p>📍 Bangsar South, Kuala Lumpur | 🗓️ Jul 2026 – Present</p>
-     <!-- <ul>
-        <li>Involved in the development of payment innovation solutions using the A&I SOFA (Service Oriented Fabric
-          Architecture) stack</li>
-        <li>Utilized middleware technologies (where applicable) to support scalable and secure payment services</li>
-        <li>Focused on IoT backend development, enabling device-to-server communication and data processing</li>
-        <li>Designed and developed RESTful APIs to support integration between IoT devices, backend services, and
-          payment systems</li>
-        <li>Collaborated with cross-functional teams to ensure system reliability, performance, and security</li>
+    <div class="experience-list">
+      <article class="exp-item">
+        <div class="exp-logo exp-logo--bleed" aria-hidden="true">
+          <img src="./assets/logos/tng-digital.png" alt="TNG Digital logo" loading="lazy" />
+        </div>
+        <div class="exp-body">
+          <h3>Associate Specialist, Java Developer</h3>
+          <div class="exp-company">TNG Digital</div>
+          <p class="exp-meta">
+            <span>Jul 2026 – Present</span>
+            <span class="exp-dot" aria-hidden="true">·</span>
+            <span>Bangsar South, Kuala Lumpur</span>
+          </p>
+        </div>
+      </article>
 
-      </ul>-->
-    </div>
-         <div class="job">
-      <h3>Java Backend Engineer | Ant International</h3>
-      <p>📍 TRX 106, Kuala Lumpur | 🗓️ Nov 2025 – Apr 2026</p>
-      <ul>
-        <li>Involved in the development of payment innovation solutions using the A&I SOFA (Service Oriented Fabric
-          Architecture) stack</li>
-        <li>Utilized middleware technologies (where applicable) to support scalable and secure payment services</li>
-        <li>Focused on IoT backend development, enabling device-to-server communication and data processing</li>
-        <li>Designed and developed RESTful APIs to support integration between IoT devices, backend services, and
-          payment systems</li>
-        <li>Collaborated with cross-functional teams to ensure system reliability, performance, and security</li>
+      <article class="exp-item">
+        <div class="exp-logo exp-logo--ant" aria-hidden="true">
+          <img src="./assets/logos/ant-international.svg" alt="Ant International logo" loading="lazy" />
+        </div>
+        <div class="exp-body">
+          <h3>Java Backend Engineer</h3>
+          <div class="exp-company">Ant International</div>
+          <p class="exp-meta">
+            <span>Nov 2025 – Apr 2026</span>
+            <span class="exp-dot" aria-hidden="true">·</span>
+            <span>TRX 106, Kuala Lumpur</span>
+          </p>
+          <ul class="exp-highlights">
+            <li>Involved in the development of payment innovation solutions using the A&amp;I SOFA (Service Oriented Fabric Architecture) stack</li>
+            <li>Utilized middleware technologies (where applicable) to support scalable and secure payment services</li>
+            <li>Focused on IoT backend development, enabling device-to-server communication and data processing</li>
+            <li>Designed and developed RESTful APIs to support integration between IoT devices, backend services, and payment systems</li>
+            <li>Collaborated with cross-functional teams to ensure system reliability, performance, and security</li>
+          </ul>
+        </div>
+      </article>
 
-      </ul>
-    </div>
-       <div class="job">
-        <h3>Project Developer | Persis (Remote)</h3>
-        <p>🗓️ Mar 2025 – Sep 2025</p>
-        <ul>
-          <li>Built Persis App leveraging RL for personalized analytics (Node.js backend + Python AI + Flutter
-            front‑end).</li>
-          <li>Deployed on AWS EC2 with PM2 and Git‑based workflows.</li>
-        </ul>
-      </div>
-    
-      <div class="job">
-        <h3>Full‑Stack Developer | 33Digitec Solution</h3>
-        <p>📍 Petaling Jaya, Kuala Lumpur | 🗓️ Mar 2023 – Mar 2025</p>
-        <ul>
-          <li>Developed RESTful APIs using Node.js and Express; clean, modular architecture.</li>
-          <li>Built responsive and reusable React components aligned to user & business requirements.</li>
-          <li>Collaborated in agile teams using Git; used PM2 for process management and load balancing.</li>
-        </ul>
-      </div>
-     
-    </div>
+      <article class="exp-item">
+        <div class="exp-logo exp-logo--bleed" aria-hidden="true">
+          <img src="./assets/logos/persis.svg" alt="Persis logo" loading="lazy" />
+        </div>
+        <div class="exp-body">
+          <h3>Project Developer</h3>
+          <div class="exp-company">Persis</div>
+          <p class="exp-meta">
+            <span>Mar 2025 – Sep 2025</span>
+            <span class="exp-dot" aria-hidden="true">·</span>
+            <span>Remote</span>
+          </p>
+          <ul class="exp-highlights">
+            <li>Built Persis App leveraging RL for personalized analytics (Node.js backend + Python AI + Flutter front‑end).</li>
+            <li>Deployed on AWS EC2 with PM2 and Git‑based workflows.</li>
+          </ul>
+        </div>
+      </article>
 
-   
+      <article class="exp-item">
+        <div class="exp-logo exp-logo--light-pad" aria-hidden="true">
+          <img src="./assets/logos/33digitec.png" alt="33Digitec Solution logo" loading="lazy" />
+        </div>
+        <div class="exp-body">
+          <h3>Full‑Stack Developer</h3>
+          <div class="exp-company">33Digitec Solution</div>
+          <p class="exp-meta">
+            <span>Mar 2023 – Mar 2025</span>
+            <span class="exp-dot" aria-hidden="true">·</span>
+            <span>Petaling Jaya, Kuala Lumpur</span>
+          </p>
+          <ul class="exp-highlights">
+            <li>Developed RESTful APIs using Node.js and Express; clean, modular architecture.</li>
+            <li>Built responsive and reusable React components aligned to user &amp; business requirements.</li>
+            <li>Collaborated in agile teams using Git; used PM2 for process management and load balancing.</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
